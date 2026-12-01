@@ -54,6 +54,79 @@ console.log("Canvas style height:", canvas.style.height);
     maxEnemies: 12
   };
 
+// ==============================
+// 60 SERIES ANALYTICS
+// ==============================
+
+const ANALYTICS_GAME_ID = "ROGUE-60";
+const ANALYTICS_PLAYER_KEY = "60series_player_id";
+
+let analyticsSessionId = null;
+let analyticsFinishSent = false;
+
+// プレイヤーIDを取得（初回のみ発行）
+function getAnalyticsPlayerId() {
+
+    let playerId = localStorage.getItem(ANALYTICS_PLAYER_KEY);
+
+    if (!playerId) {
+        playerId = crypto.randomUUID();
+        localStorage.setItem(ANALYTICS_PLAYER_KEY, playerId);
+    }
+
+    return playerId;
+}
+
+// 分析データをSupabaseへ送信
+async function sendAnalyticsEvent(
+    eventType,
+    durationSeconds = null,
+    result = null
+) {
+
+    if (!window.supabaseClient || !analyticsSessionId) {
+        console.warn("分析データを送信できませんでした。");
+        return;
+    }
+
+    const { error } = await window.supabaseClient
+        .from("game_analytics_events")
+        .insert({
+            game_id: ANALYTICS_GAME_ID,
+            player_id: getAnalyticsPlayerId(),
+            session_id: analyticsSessionId,
+            event_type: eventType,
+            duration_seconds: durationSeconds,
+            result: result
+        });
+
+    if (error) {
+        console.error("分析データ送信エラー:", error);
+    }
+}
+
+// ゲーム終了データを記録
+function finishAnalyticsSession(result) {
+
+    if (analyticsFinishSent || !analyticsSessionId) {
+        return;
+    }
+
+    analyticsFinishSent = true;
+
+    const duration = Math.max(
+        0,
+        Math.floor(GAME.elapsed)
+    );
+
+    sendAnalyticsEvent(
+        "finish",
+        duration,
+        result
+    );
+}
+
+
   let defeatedEnemies = 0;
   let pendingLevelUps = 0;
 
@@ -1037,9 +1110,12 @@ function getEnemyScaling() {
   // GAME OVER
   // ========================================
 
-  function gameOver() {
+function gameOver() {
 
     GAME.state = "gameover";
+
+    // 分析データ：ゲームオーバー
+    finishAnalyticsSession("gameover");
 
     pauseOverlay.hidden = true;
     levelUpOverlay.hidden = true;
@@ -1049,16 +1125,19 @@ function getEnemyScaling() {
     finalKills.textContent = "KILLS : " + defeatedEnemies;
 
     resetInput();
-  }
+}
 
   // ========================================
   // GAME CLEAR
   // ========================================
 
-  function gameClear() {
+function gameClear() {
 
     GAME.elapsed = SURVIVAL_TIME;
     GAME.state = "clear";
+
+    // 分析データ：ゲームクリア
+    finishAnalyticsSession("clear");
 
     pauseOverlay.hidden = true;
     levelUpOverlay.hidden = true;
@@ -1068,7 +1147,7 @@ function getEnemyScaling() {
     clearKills.textContent = "KILLS : " + defeatedEnemies;
 
     resetInput();
-  }
+}
 
   // ========================================
   // INPUT RESET
@@ -1795,7 +1874,7 @@ function draw() {
   // START / RESTART GAME
   // ========================================
 
-  function startGame() {
+function startGame() {
 
     player.x = WIDTH / 2;
     player.y = HEIGHT / 2;
@@ -1834,6 +1913,12 @@ function draw() {
     GAME.maxEnemies = 12;
     GAME.state = "playing";
 
+    // 分析データ：新しいセッションを開始
+    analyticsSessionId = crypto.randomUUID();
+    analyticsFinishSent = false;
+
+    sendAnalyticsEvent("start");
+
     resetInput();
 
     titleOverlay.hidden = true;
@@ -1843,7 +1928,7 @@ function draw() {
     gameClearOverlay.hidden = true;
 
     spawnEnemy();
-  }
+}
 
   // ========================================
   // PAUSE
