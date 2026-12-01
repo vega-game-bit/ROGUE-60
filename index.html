@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#10131d">
+    <title>ROGUE 60 | 60 SERIES</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">60</span>
+            <span>60 SERIES</span>
+        </div>
+        <div class="version">VER.1.0.0</div>
+    </header>
+
+    <section class="game-shell">
+
+        <div class="game-heading">
+            <div>
+                <p class="eyebrow">THE DUNGEON AWAITS</p>
+                <h1>ROGUE <span>60</span></h1>
+                <p class="subtitle">60 SECONDS SURVIVAL ROGUELIKE</p>
+            </div>
+            <div class="status-badge">
+                <i></i> DEVELOPMENT
+            </div>
+        </div>
+
+        <div class="arena-wrap">
+
+            <canvas id="gameCanvas"></canvas>
+
+            <div id="titleOverlay" class="overlay">
+                <div class="panel">
+                    <p class="panel-kicker">60 SERIES / GAME 02</p>
+                    <h2>ENTER THE<br><span>DUNGEON</span></h2>
+                    <p class="panel-copy">ダンジョンを探索し、生き残れ。</p>
+
+                    <button id="startButton" class="primary-button">
+                        START GAME ▶
+                    </button>
+
+                    <p class="control-hint">
+                        PC：WASD / 矢印キー<br>
+                        スマホ：画面スティック
+                    </p>
+                </div>
+            </div>
+
+            <div id="pauseOverlay" class="overlay hidden">
+                <div class="panel compact">
+                    <p class="panel-kicker">PAUSED</p>
+                    <h2>GAME <span>PAUSED</span></h2>
+                    <button id="resumeButton" class="primary-button">
+                        RESUME ▶
+                    </button>
+                </div>
+            </div>
+
+<!-- GAME OVER -->
+<div id="gameOverOverlay" class="overlay" hidden>
+    <div class="panel compact">
+        <p class="panel-kicker">YOU DIED</p>
+        <h2>GAME <span>OVER</span></h2>
+
+        <p id="finalKills">KILLS : 0</p>
+
+        <button id="restartButton" class="primary-button">
+            RESTART ▶
+        </button>
+    </div>
+</div>
+
+<!-- LEVEL UP -->
+<div id="levelUpOverlay" class="overlay" hidden>
+    <div class="panel upgrade-panel">
+        <p class="panel-kicker">LEVEL UP!</p>
+
+        <h2>CHOOSE <span>UPGRADE</span></h2>
+
+        <p class="panel-copy">
+            強化する能力を1つ選択してください。
+        </p>
+
+        <div id="upgradeChoices" class="upgrade-choices">
+        </div>
+    </div>
+</div>
+
+        </div>
+
+        <div class="below-arena">
+            <div class="control-note">
+                WASD / 矢印キーで移動
+            </div>
+
+            <div class="mobile-note">
+                左下のスティックで移動
+            </div>
+
+            <button id="pauseButton" class="small-button">
+                Ⅱ PAUSE
+            </button>
+        </div>
+
+    </section>
+
+    <footer>
+        <span>© 2026 60 SERIES</span>
+        <span>ROGUE 60</span>
+    </footer>
+
+</main>
+
+<script src="js/main.js"></script>
+</body>
+</html>

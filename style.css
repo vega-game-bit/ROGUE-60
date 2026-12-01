@@ -1,0 +1,456 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap');
+
+:root {
+    --bg: #10131d;
+    --panel: #1a2030;
+    --gold: #f4c15d;
+    --mint: #6ee7b7;
+    --text: #f3f4f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+    width: 100%;
+    background: radial-gradient(ellipse at 50% 0%, #202a3d, var(--bg));
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+body {
+    font-family: "DotGothic16", sans-serif;
+    -webkit-overflow-scrolling: touch;
+}
+
+.app {
+    width: min(100% - 28px, 1040px);
+    margin: 0 auto;
+    padding: 18px 0 22px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #30394a;
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: var(--gold);
+    color: #171923;
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.version {
+    color: #aeb8c9;
+    font-size: 11px;
+}
+
+/* GAME AREA */
+
+.game-shell {
+    padding-top: 24px;
+}
+
+.game-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+.eyebrow {
+    color: var(--mint);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(28px, 6vw, 54px);
+    margin: 10px 0;
+    text-shadow: 4px 4px #30394a;
+}
+
+h1 span,
+.panel h2 span {
+    color: var(--gold);
+}
+
+.subtitle {
+    color: #9ba8bc;
+    font-size: 10px;
+}
+
+.status-badge {
+    color: #a9b5c8;
+    border: 1px solid #465269;
+    padding: 8px;
+    font-size: 11px;
+}
+
+.status-badge i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #f2b84b;
+    border-radius: 50%;
+}
+
+/* CANVAS */
+
+.arena-wrap {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border: 3px solid #4b566b;
+    background: #0c1018;
+    box-shadow: 0 0 0 5px #171e2b, 0 18px 50px #0008;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
+/* OVERLAYS */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(7, 10, 17, .76);
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* PANELS */
+
+.panel {
+    width: min(100%, 460px);
+    flex-shrink: 0;
+    text-align: center;
+    padding: 30px 22px;
+    background: linear-gradient(180deg, #222c40, #151c2a);
+    border: 2px solid #66738a;
+    box-shadow: 8px 8px 0 #090c13;
+}
+
+.panel-kicker {
+    color: var(--mint);
+    font-size: 11px;
+}
+
+.panel h2 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(17px, 4vw, 28px);
+    line-height: 1.8;
+}
+
+.panel-copy {
+    margin-bottom: 24px;
+}
+
+.primary-button {
+    cursor: pointer;
+    border: none;
+    background: var(--gold);
+    color: #171923;
+    padding: 16px 24px;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 5px #9b7130;
+}
+
+.primary-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px #9b7130;
+}
+
+.control-hint {
+    color: #9ba8bc;
+    font-size: 11px;
+    line-height: 2;
+    margin-top: 22px;
+}
+
+/* BELOW GAME */
+
+.below-arena {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+    color: #aeb8c9;
+    font-size: 12px;
+}
+
+.mobile-note {
+    display: none;
+}
+
+.small-button {
+    border: 1px solid #526078;
+    color: #dce4f0;
+    background: #202a3b;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.small-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#pauseButton,
+#startButton,
+#resumeButton {
+    position: relative;
+    z-index: 100;
+    pointer-events: auto;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    color: #68758a;
+    font-size: 10px;
+    padding-top: 28px;
+}
+
+/* LEVEL UP SYSTEM */
+
+.upgrade-panel {
+    width: min(100%, 760px);
+    max-height: 95%;
+    overflow-y: auto;
+}
+
+.upgrade-panel h2 {
+    font-size: clamp(15px, 3vw, 24px);
+}
+
+.upgrade-choices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.upgrade-card {
+    min-width: 0;
+    padding: 18px 10px;
+    border: 2px solid #596981;
+    background: linear-gradient(180deg, #303d54, #1a2435);
+    color: #ffffff;
+    cursor: pointer;
+    font-family: "DotGothic16", sans-serif;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.upgrade-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+    background: linear-gradient(180deg, #465873, #26364e);
+}
+
+.upgrade-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.upgrade-name {
+    color: var(--gold);
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.upgrade-description {
+    color: #dce4f0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .app {
+        width: calc(100% - 12px);
+        padding: 4px 0 6px;
+    }
+
+    .topbar {
+        padding-bottom: 3px;
+    }
+
+    .game-shell {
+        padding-top: 4px;
+    }
+
+    .game-heading {
+        margin-bottom: 4px;
+    }
+
+    h1 {
+        font-size: 20px;
+        margin: 2px 0;
+    }
+
+    .eyebrow,
+    .subtitle,
+    .mobile-note {
+        display: none;
+    }
+
+    .arena-wrap {
+        width: min(100%, calc((100dvh - 150px) * 9 / 16));
+        height: auto;
+        aspect-ratio: 9 / 16;
+        margin: 0 auto;
+    }
+
+    #gameCanvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .below-arena {
+        margin-top: 3px;
+        font-size: 9px;
+    }
+}
+    /* スタート・ゲームオーバー画面 */
+
+    .overlay {
+        padding: 6px;
+        align-items: center;
+        overflow-y: auto;
+    }
+
+    .panel {
+        width: 95%;
+        max-width: 460px;
+        padding: 10px 8px;
+        box-shadow: 4px 4px 0 #090c13;
+    }
+
+    .panel-kicker {
+        font-size: 9px;
+        margin: 4px 0;
+    }
+
+    .panel h2 {
+        font-size: clamp(12px, 4vw, 19px);
+        line-height: 1.6;
+        margin: 8px 0;
+    }
+
+    .panel-copy {
+        font-size: 10px;
+        margin: 8px 0 12px;
+    }
+
+    .primary-button {
+        font-size: 12px;
+        padding: 10px 16px;
+    }
+
+    .control-hint {
+        font-size: 8px;
+        line-height: 1.6;
+        margin-top: 8px;
+    }
+
+    /* レベルアップ画面 */
+
+    .upgrade-panel {
+        max-height: 100%;
+        padding: 8px;
+    }
+
+    .upgrade-panel h2 {
+        font-size: clamp(11px, 3.5vw, 17px);
+    }
+
+    .upgrade-choices {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .upgrade-card {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 10px;
+        padding: 7px;
+    }
+
+    .upgrade-icon {
+        margin: 0;
+        font-size: 22px;
+        min-width: 30px;
+        text-align: center;
+    }
+
+    .upgrade-name {
+        font-size: 11px;
+        margin-bottom: 2px;
+    }
+
+    .upgrade-description {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    footer {
+        font-size: 8px;
+        padding-top: 18px;
+    }
+}
